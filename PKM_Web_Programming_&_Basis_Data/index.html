@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung Sembako LZ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="brand">
+            <img src="gambar/logo.jpeg" alt="Logo Warung LZ">
+            WARUNG <span>LZ</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li class="dropdown-container">
+                    <a href="javascript:void(0)" onclick="toggleDropdown(event)" class="dropbtn">Katalog ▾</a>
+                    <div id="categoryDropdown" class="dropdown-menu"></div>
+                </li>
+                <li><a href="javascript:void(0)" onclick="showCart()">🛒 Keranjang (<span id="cartCount">0</span>)</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+                <li>
+                    <a href="javascript:void(0)" onclick="toggleDashboard()" id="userDisplay" style="color: var(--primary); font-weight: bold; margin-left:15px;">
+                        🔑 Login
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h2>Pusat Sembako Keluarga Anda</h2>
+            <p>Lengkap, Hemat, Bersahabat. Menyediakan kebutuhan pokok harian dengan harga terjangkau dan kualitas terbaik.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="produk" class="hidden-content" style="display: none;">
+            <h2 class="section-title" id="judulKatalog">Produk Pilihan Kami</h2>
+            <div id="productGrid" class="grid-produk"></div>
+        </section>
+        
+        <hr id="garis-pembatas" style="display:none; margin: 40px 0;"><br>
+        
+        <!-- BAGIAN TENTANG -->
+        <section id="tentang">
+            <h2 style="text-align: center; color: var(--dark-brown); margin-bottom: 25px;">Alasan Memilih Warung LZ</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; text-align: center; max-width: 900px; margin: 0 auto;">
+                <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <div style="font-size: 30px; margin-bottom: 10px;">📦</div>
+                    <h3 style="color: var(--primary); margin-bottom: 8px;">Lengkap</h3>
+                    <p style="color: #666; font-size: 14px;">Menyediakan berbagai macam kebutuhan pokok harian hingga snack tanpa harus mencari ke tempat lain.</p>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <div style="font-size: 30px; margin-bottom: 10px;">🏷️</div>
+                    <h3 style="color: var(--primary); margin-bottom: 8px;">Hemat</h3>
+                    <p style="color: #666; font-size: 14px;">Harga jujur dan bersahabat, cocok untuk belanja kebutuhan harian maupun grosir keluarga.</p>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <div style="font-size: 30px; margin-bottom: 10px;">🤝</div>
+                    <h3 style="color: var(--primary); margin-bottom: 8px;">Bersahabat</h3>
+                    <p style="color: #666; font-size: 14px;">Pelayanan yang ramah, cepat, dan selalu mengutamakan kepuasan belanja warga Kapetakan.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer id="kontak">
+    <div class="footer-content">
+        <div id="lokasi-info">
+            <h3>📍 Lokasi Warung</h3>
+            <p>Kapetakan, Kabupaten Cirebon</p>
+            <p>Jawa Barat, Indonesia</p>
+            <br>
+            <div id="map" style="width: 100%; height: 250px; border-radius: 10px; border: 2px solid var(--primary);">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d27872.851147180023!2d108.47413794713565!3d-6.582571632336786!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6ee614a841a185%3A0xdea86e1762e92e83!2sPasar%20Wates!5e0!3m2!1sid!2sid!4v1771824515171!5m2!1sid!2sid" width="100%" height="100%" style="border-radius: 10px; border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        
+        <div id="kontak-info">
+            <h3>Hubungi Kami</h3>
+            <p>WhatsApp: 0858-6273-5932</p>
+            <p>Email: warunglz@email.com</p>
+        </div>
+    </div>
+    <div class="copyright">&copy; 2026 Warung Sembako LZ</div>
+</footer>
+
+<!-- MODAL LOGIN & REGISTER -->
+<div id="loginModal" class="modal">
+    <!-- FORM LOGIN -->
+    <div class="modal-content" id="loginFormContainer">
+        <h3>Login Pembeli</h3>
+        <p style="font-size: 13px; margin-bottom: 10px; color: #666;">Silakan login untuk mulai berbelanja.</p>
+        <form id="loginForm">
+            <input type="text" id="loginUser" placeholder="Username" required style="width: 100%; padding: 10px; margin: 5px 0;">
+            <input type="password" id="loginPass" placeholder="Password" required style="width: 100%; padding: 10px; margin: 5px 0;">
+            <button type="submit" class="btn-send" style="width: 100%; margin-top: 10px;">Masuk</button>
+            <button type="button" onclick="closeLogin()" class="btn-close" style="width: 100%;">Batal</button>
+        </form>
+        <p style="font-size: 13px; margin-top: 15px;">
+            Belum punya akun? <a href="javascript:void(0)" onclick="switchForm('register')" style="color: var(--primary); font-weight: bold;">Daftar di sini</a>
+        </p>
+    </div>
+
+    <!-- FORM REGISTER -->
+    <div class="modal-content" id="registerFormContainer" style="display: none;">
+        <h3>Daftar Akun Baru</h3>
+        <form id="registerForm">
+            <input type="text" id="regUser" placeholder="Username Baru" required style="width: 100%; padding: 10px; margin: 5px 0;">
+            <input type="password" id="regPass" placeholder="Password" required style="width: 100%; padding: 10px; margin: 5px 0;">
+            <button type="submit" class="btn-send" style="width: 100%; margin-top: 10px; background: #C87D53;">Daftar Akun</button>
+            <button type="button" onclick="closeLogin()" class="btn-close" style="width: 100%;">Batal</button>
+        </form>
+        <p style="font-size: 13px; margin-top: 15px;">
+            Sudah punya akun? <a href="javascript:void(0)" onclick="switchForm('login')" style="color: var(--primary); font-weight: bold;">Login di sini</a>
+        </p>
+    </div>
+</div>
+
+<!-- MODAL PILIH JUMLAH BELI -->
+<div id="qtyModal" class="modal">
+    <div class="modal-content" style="max-width: 340px;">
+        <h3 id="qtyModalTitle" style="color: var(--dark-brown);">Pilih Jumlah</h3>
+        <p id="qtyModalPrice" style="color: var(--primary); font-weight: bold; font-size: 18px; margin-top: 5px;"></p>
+        
+        <div class="qty-control-box">
+            <button type="button" class="btn-qty" onclick="changeQtyInput(-1)">-</button>
+            <input type="number" id="selectedQty" class="qty-input" value="1" min="1">
+            <button type="button" class="btn-qty" onclick="changeQtyInput(1)">+</button>
+        </div>
+
+        <button type="button" onclick="confirmAddToCart()" class="btn-send">Masukkan Keranjang</button>
+        <button type="button" onclick="closeQtyModal()" class="btn-close">Batal</button>
+    </div>
+</div>
+
+<!-- MODAL DASHBOARD / PROFIL -->
+<div id="dashboardModal" class="modal">
+    <div class="modal-content" style="max-width: 450px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>Profil Pengguna</h3>
+            <span onclick="closeDashboard()" style="cursor:pointer; font-size: 24px;">&times;</span>
+        </div>
+        <hr style="margin: 15px 0;">
+        
+        <div style="text-align: left;">
+            <p><strong>Username:</strong> <span id="dashUsername">-</span></p>
+            <p style="margin-top: 10px;"><strong>Status:</strong> <span style="color: #2ecc71; font-weight: bold;">Aktif Belanja</span></p>
+        </div>
+
+        <div style="margin-top: 25px; padding: 15px; background: #f9f9f9; border-radius: 8px; text-align: left;">
+            <h4>Info Belanja</h4>
+            <p style="font-size: 14px; color: #666; margin-top: 5px;">
+                Anda saat ini memiliki <span id="dashCartCount">0</span> item di keranjang.
+            </p>
+            <button onclick="closeDashboard(); showCart();" class="btn-buy" style="margin-top: 10px; width: 100%;">Lihat Keranjang</button>
+        </div>
+
+        <button onclick="logout()" class="btn-close" style="background: #ff7675; color: white; margin-top: 20px; font-weight: bold; width: 100%; border: none; padding: 10px; border-radius: 5px; cursor: pointer;">Logout / Keluar</button>
+    </div>
+</div>
+
+<!-- MODAL KERANJANG -->
+<div id="cartModal" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <h3>🛒 Keranjang Belanja</h3>
+        <div id="cartItems" style="text-align: left; margin: 20px 0; max-height: 300px; overflow-y: auto;"></div>
+        <div style="border-top: 2px solid #eee; padding-top: 10px; font-weight: bold; font-size: 18px;">
+            Total: <span id="cartTotal" style="color: var(--primary);">Rp 0</span>
+        </div>
+        <button onclick="openCheckoutForm()" class="btn-send" style="width: 100%; margin-top: 15px;">Checkout (Isi Data Pengiriman)</button>
+        <button type="button" onclick="closeCart()" class="btn-close" style="width: 100%;">Kembali Belanja</button>
+    </div>
+</div>
+
+<!-- MODAL CHECKOUT DENGAN ALAMAT & CATATAN TERPISAH -->
+<div id="orderModal" class="modal">
+    <div class="modal-content" style="max-width: 450px;">
+        <h3>Form Pengiriman & Pembayaran</h3>
+        <form id="orderForm">
+            <label style="display:block; text-align:left; font-weight:bold; margin-top:10px;">Nama Penerima:</label>
+            <input type="text" id="custNama" required placeholder="Nama Lengkap" style="width: 100%; padding: 10px; margin: 5px 0;">
+            
+            <label style="display:block; text-align:left; font-weight:bold; margin-top:10px;">Metode Pengiriman:</label>
+            <select id="custPengiriman" style="width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 6px;">
+                <option value="Kirim ke Rumah (COD)">🛵 Kirim ke Rumah</option>
+                <option value="Ambil Sendiri di Warung">🏪 Ambil Sendiri di Warung</option>
+            </select>
+
+            <label style="display:block; text-align:left; font-weight:bold; margin-top:10px;">Metode Pembayaran:</label>
+            <select id="custPembayaran" style="width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 6px;">
+                <option value="Tunai / Cash saat Diterima">💵 Tunai / Cash</option>
+                <option value="Transfer / QRIS">💳 Transfer Bank / QRIS</option>
+            </select>
+
+            <label style="display:block; text-align:left; font-weight:bold; margin-top:10px;">Alamat Pengiriman:</label>
+            <textarea id="custAlamat" required placeholder="Jalan, No. Rumah, RT/RW, Dusun..." style="width: 100%; padding: 10px; margin: 5px 0;" rows="2"></textarea>
+
+            <label style="display:block; text-align:left; font-weight:bold; margin-top:10px;">Catatan Tambahan (Opsional):</label>
+            <textarea id="custCatatan" placeholder="Contoh: Jam pengambilan, patokan rumah, dll..." style="width: 100%; padding: 10px; margin: 5px 0;" rows="2"></textarea>
+            
+            <button type="submit" class="btn-send" style="width: 100%; margin-top: 10px;">Kirim Pesanan (WhatsApp)</button>
+            <button type="button" onclick="closeModal()" class="btn-close" style="width: 100%;">Kembali ke Keranjang</button>
+        </form>
+    </div>
+</div>
+
+<!-- CONTAINER TOAST NOTIFIKASI -->
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

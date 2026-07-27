@@ -1,0 +1,388 @@
+:root {
+    /* Palet Warna Baru (Clean, Modern & Premium Warm Look) */
+    --primary: #C87D53;        /* Warm Terracotta (Aksen Tombol & Harga dari Logo) */
+    --primary-hover: #A76137;  /* Hover Tombol */
+    --dark-brown: #3E2723;     /* Dark Espresso (Navbar & Footer - Lebih Tajam) */
+    --cream-bg: #FAF6F0;       /* Soft Cream / Off-White (Bersih di mata, tidak kusam) */
+    --cream-card: #FFFFFF;     /* Kartu Produk Putih Bersih */
+    --text-dark: #2C1D11;      /* Cokelat Tua untuk Teks Utama */
+    --text-muted: #7A6A60;     /* Cokelat Soft untuk Teks Sekunder */
+    --border-color: #E8DFD8;   /* Garis Border Soft */
+    --light: #FFFFFF;
+    --grey-text: #A8988E;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    scroll-behavior: smooth; 
+}
+
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: var(--cream-bg); 
+    color: var(--text-dark); 
+}
+
+header { 
+    background-color: var(--dark-brown); 
+    padding: 15px 5%; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    box-shadow: 0 4px 15px rgba(62, 39, 35, 0.15); 
+}
+
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    max-width: 1200px; 
+    margin: 0 auto; 
+}
+
+/* Styling Logo dan Brand */
+.brand { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+    font-size: 22px; 
+    font-weight: 800; 
+    color: var(--light); 
+    letter-spacing: 0.5px;
+    text-transform: uppercase; 
+}
+
+.brand img { 
+    width: 42px; 
+    height: 42px; 
+    max-width: 42px; 
+    max-height: 42px; 
+    border-radius: 50%; 
+    object-fit: cover; 
+    border: 2px solid var(--primary); 
+    flex-shrink: 0; 
+}
+
+.brand span { 
+    color: var(--primary); 
+}
+
+nav ul { 
+    display: flex; 
+    list-style: none; 
+    align-items: center; 
+}
+
+nav ul li { 
+    margin-left: 25px; 
+}
+
+nav ul li a { 
+    color: #F3EAE1 !important; 
+    font-weight: 500; 
+    font-size: 15px; 
+    text-decoration: none; 
+    transition: all 0.3s ease; 
+    cursor: pointer; 
+}
+
+nav ul li a:hover { 
+    color: var(--primary) !important; 
+}
+
+.dropdown-container { 
+    position: relative; 
+}
+
+.dropdown-menu {
+    display: none; 
+    position: absolute; 
+    top: 100%; 
+    right: 0;
+    background-color: var(--dark-brown); 
+    min-width: 170px;
+    border-radius: 8px; 
+    padding: 10px 0; 
+    margin-top: 10px; 
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.dropdown-menu.show { 
+    display: block; 
+}
+
+.dropdown-item { 
+    color: var(--light); 
+    padding: 10px 20px; 
+    cursor: pointer; 
+    font-size: 14px; 
+    font-weight: 600; 
+}
+
+.dropdown-item:hover { 
+    background: #2A1A17; 
+    color: var(--primary); 
+}
+
+/* HERO SECTION - Overlay Lebih Transparan & Fresh */
+.hero { 
+    height: 380px; 
+    background: linear-gradient(rgba(44, 29, 17, 0.65), rgba(44, 29, 17, 0.65)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000'); 
+    background-size: cover; 
+    background-position: center; 
+    color: white; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+}
+
+.hero-text h2 { 
+    font-size: 38px; 
+    font-weight: 700;
+    margin-bottom: 12px; 
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-text p { 
+    font-size: 17px; 
+    max-width: 650px; 
+    margin: 0 auto; 
+    padding: 0 20px; 
+    color: #F0E6DF;
+}
+
+.container { 
+    width: 90%; 
+    max-width: 1200px; 
+    margin: auto; 
+    padding: 50px 0; 
+}
+
+.section-title { 
+    text-align: center; 
+    margin-bottom: 40px; 
+    font-size: 30px; 
+    color: var(--dark-brown); 
+    font-weight: 700;
+}
+
+/* GRID & CARD PRODUK */
+.grid-produk { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); 
+    gap: 25px; 
+}
+
+.card { 
+    background: var(--cream-card); 
+    padding: 18px; 
+    border-radius: 16px; 
+    text-align: center; 
+    box-shadow: 0 6px 18px rgba(62, 39, 35, 0.05); 
+    border: 1px solid var(--border-color); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(62, 39, 35, 0.1);
+}
+
+.card img { 
+    width: 100%; 
+    height: 180px; 
+    object-fit: cover; 
+    border-radius: 10px; 
+}
+
+.price { 
+    color: var(--primary); 
+    font-weight: 800; 
+    font-size: 20px; 
+    margin: 12px 0; 
+}
+
+.btn-buy { 
+    background: var(--primary); 
+    color: white; 
+    border: none; 
+    padding: 11px; 
+    width: 100%; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: 600; 
+    transition: 0.3s; 
+}
+
+.btn-buy:hover { 
+    background: var(--primary-hover); 
+}
+
+/* MODALS */
+.modal { 
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    left: 0; 
+    top: 0; 
+    width: 100%; 
+    height: 100%; 
+    background: rgba(0,0,0,0.65); 
+}
+
+.modal-content { 
+    background: white; 
+    margin: 5% auto; 
+    padding: 30px; 
+    width: 90%; 
+    max-width: 400px; 
+    border-radius: 12px; 
+    text-align: center; 
+}
+
+.modal-content label { 
+    display: block; 
+    text-align: left; 
+    font-weight: 600; 
+    margin-top: 10px; 
+    font-size: 14px; 
+}
+
+.modal-content input, .modal-content textarea { 
+    width: 100%; 
+    padding: 12px; 
+    margin: 5px 0 15px; 
+    border: 1px solid var(--border-color); 
+    border-radius: 6px; 
+}
+
+.btn-send { 
+    background: var(--primary); 
+    color: white; 
+    border: none; 
+    padding: 13px; 
+    width: 100%; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    font-size: 16px; 
+    transition: 0.3s;
+}
+
+.btn-send:hover { 
+    background: var(--primary-hover); 
+}
+
+.btn-close { 
+    background: #eee; 
+    color: #333; 
+    border: none; 
+    padding: 10px; 
+    width: 100%; 
+    margin-top: 10px; 
+    cursor: pointer; 
+    border-radius: 8px; 
+}
+
+/* FOOTER */
+footer { 
+    background-color: var(--dark-brown); 
+    color: white; 
+    padding: 50px 8% 20px; 
+    margin-top: 60px; 
+}
+
+.footer-content { 
+    display: flex; 
+    justify-content: space-between; 
+    max-width: 1200px; 
+    margin: 0 auto 40px; 
+}
+
+.copyright { 
+    text-align: center; 
+    border-top: 1px solid rgba(255,255,255,0.1); 
+    padding-top: 20px; 
+    color: var(--grey-text); 
+    font-size: 14px;
+}
+
+.hidden-content { 
+    opacity: 0; 
+    transition: 0.5s ease-in-out; 
+}
+
+.show-content { 
+    display: block !important; 
+    opacity: 1; 
+}
+
+/* TOAST NOTIFICATION (Tanpa Klik OK) */
+.toast-container {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background: var(--dark-brown);
+    color: var(--light);
+    padding: 14px 20px;
+    border-radius: 10px;
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MODAL KUANTITAS / JUMLAH BELI */
+.qty-control-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.btn-qty {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    background: white;
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-qty:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.qty-input {
+    width: 70px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 6px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
